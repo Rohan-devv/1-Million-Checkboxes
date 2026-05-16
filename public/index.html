@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1 Million Checkboxes</title>
+    <style>
+      :root {
+        --dark-bg: #0a0a0f;
+        --darker-bg: #050507;
+        --text-white: #ffffff;
+        --text-light: #f0f0f0;
+        --shadow-lg: 0 25px 80px rgba(0, 0, 0, 0.6);
+        --shadow-md: 0 10px 40px rgba(0, 0, 0, 0.5);
+        --glow-white: 0 0 30px rgba(255, 255, 255, 0.3);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          #000000 0%,
+          #0f0f1a 50%,
+          #1a0f2e 100%
+        );
+        color: var(--text-white);
+        font-family: "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+        min-height: 100vh;
+        padding: 60px 20px;
+        line-height: 1.6;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(
+            ellipse at 20% 30%,
+            rgba(255, 255, 255, 0.05) 0%,
+            transparent 30%
+          ),
+          radial-gradient(
+            ellipse at 80% 70%,
+            rgba(255, 255, 255, 0.03) 0%,
+            transparent 35%
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      h1 {
+        text-align: center;
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+        margin-bottom: 12px;
+        color: var(--text-white);
+        letter-spacing: -1.2px;
+        font-weight: 900;
+        position: relative;
+        z-index: 1;
+        text-shadow:
+          0 4px 20px rgba(255, 255, 255, 0.15),
+          0 0 40px rgba(255, 255, 255, 0.08);
+      }
+
+      body > p {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 1.05rem;
+        margin-bottom: 50px;
+        max-width: 550px;
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
+        z-index: 1;
+        font-weight: 300;
+        letter-spacing: 0.3px;
+      }
+
+      #container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 24px;
+        max-width: 1500px;
+        margin: 0 auto;
+        padding: 60px 45px;
+        background: rgba(15, 15, 20, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 40px;
+        box-shadow:
+          var(--shadow-lg),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(30px);
+        position: relative;
+        z-index: 1;
+      }
+
+      #container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background:
+          radial-gradient(
+            circle at 5% 10%,
+            rgba(255, 255, 255, 0.04) 0%,
+            transparent 25%
+          ),
+          radial-gradient(
+            circle at 95% 90%,
+            rgba(255, 255, 255, 0.03) 0%,
+            transparent 30%
+          );
+        border-radius: 40px;
+        pointer-events: none;
+      }
+
+      input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 36px;
+        height: 36px;
+        cursor: pointer;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.95) 0%,
+          rgba(255, 255, 255, 0.85) 50%,
+          rgba(255, 255, 255, 0.9) 100%
+        );
+        box-shadow:
+          0 8px 24px rgba(0, 0, 0, 0.35),
+          inset -2px -2px 6px rgba(0, 0, 0, 0.15),
+          inset 2px 2px 6px rgba(255, 255, 255, 0.6);
+        transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+        position: relative;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      input[type="checkbox"]::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.4) 0%,
+          transparent 50%
+        );
+        top: 0;
+        left: 0;
+      }
+
+      input[type="checkbox"]:hover {
+        transform: translateY(-4px) scale(1.08);
+        box-shadow:
+          0 12px 32px rgba(0, 0, 0, 0.4),
+          inset -2px -2px 6px rgba(0, 0, 0, 0.1),
+          inset 2px 2px 8px rgba(255, 255, 255, 0.7),
+          0 0 20px rgba(255, 255, 255, 0.25);
+      }
+
+      input[type="checkbox"]:checked {
+        background: linear-gradient(
+          135deg,
+          #ffffff 0%,
+          #f5f5f5 50%,
+          #ffffff 100%
+        );
+        box-shadow:
+          0 10px 30px rgba(255, 255, 255, 0.25),
+          inset -2px -2px 6px rgba(100, 100, 100, 0.15),
+          inset 2px 2px 6px rgba(255, 255, 255, 0.8),
+          0 0 25px rgba(255, 255, 255, 0.35);
+        transform: translateY(-4px) scale(1.08);
+      }
+
+      input[type="checkbox"]:checked::after {
+        content: "✓";
+        position: absolute;
+        color: #000000;
+        font-size: 18px;
+        font-weight: 900;
+        line-height: 1;
+        z-index: 10;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      input[type="checkbox"]:active {
+        transform: translateY(-2px) scale(1.04);
+      }
+
+      @media (max-width: 1200px) {
+        #container {
+          grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+          gap: 20px;
+          padding: 50px 35px;
+        }
+
+        input[type="checkbox"] {
+          width: 32px;
+          height: 32px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.2rem;
+          margin-bottom: 10px;
+        }
+
+        body > p {
+          font-size: 0.98rem;
+          margin-bottom: 40px;
+        }
+
+        #container {
+          grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+          gap: 16px;
+          padding: 40px 25px;
+          border-radius: 28px;
+        }
+
+        input[type="checkbox"] {
+          width: 28px;
+          height: 28px;
+        }
+
+        body {
+          padding: 40px 16px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        h1 {
+          font-size: 1.8rem;
+          margin-bottom: 8px;
+        }
+
+        body > p {
+          font-size: 0.9rem;
+          margin-bottom: 30px;
+        }
+
+        #container {
+          grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+          gap: 10px;
+          padding: 24px 16px;
+          border-radius: 16px;
+        }
+
+        input[type="checkbox"] {
+          width: 24px;
+          height: 24px;
+        }
+
+        input[type="checkbox"]:checked::after {
+          font-size: 14px;
+        }
+
+        body {
+          padding: 30px 12px;
+        }
+      }
+
+      /* Alert styles for server messages */
+      #alert-container {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        left: auto;
+        transform: none;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-end;
+        pointer-events: none;
+        max-width: 360px;
+      }
+
+      .alert {
+        pointer-events: auto;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+        color: #fff;
+        box-shadow: var(--shadow-md);
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+        transition:
+          transform 200ms ease,
+          opacity 200ms ease;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+
+      .alert.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .alert.error {
+        background: linear-gradient(90deg, #ff4d4f, #ff7a45);
+      }
+
+      .alert.info {
+        background: linear-gradient(90deg, #1890ff, #40a9ff);
+      }
+
+      #error {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #ff4d4f;
+        color: white;
+        padding: 10px 14px;
+        border-radius: 6px;
+        font-size: 14px;
+        display: none;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CHECKBOXES</h1>
+    <div id="error"></div>
+    <div id="container"></div>
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+      const socket = io();
+      const container = document.getElementById("container");
+      const CHECKBOX_COUNT = 100;
+
+      socket.on("server:error", (data) => {
+        const el = document.getElementById("error");
+        el.innerText = data.error;
+        el.style.display = "block";
+
+        setTimeout(() => {
+          el.style.display = "none";
+        }, 2500);
+      });
+
+      socket.on("server:checkbox:change", (data) => {
+        console.log(`Socket server event`, data);
+
+        const { index, checked } = data;
+
+        const input = document.getElementById(`checkbox-${index}`);
+        if (input) {
+          input.checked = checked;
+        }
+      });
+
+      window.addEventListener("load", async () => {
+        const response = await fetch("/checkboxes", {
+          method: "GET",
+        });
+        const data = await response.json();
+
+        if (data && data.checkboxes) {
+          data.checkboxes.forEach((serverValue, index) => {
+            const input = document.createElement("input");
+            input.type = "checkbox";
+            input.id = `checkbox-${index}`;
+
+            input.checked = serverValue; // ye bola frontend ne ki state lo
+
+            input.addEventListener("change", (e) => {
+              const checked = e.target.checked;
+              console.log("checkbox changed", { index, checked });
+              socket.emit("client:checkbox:change", { index, checked });
+            });
+
+            container.appendChild(input);
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
